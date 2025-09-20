@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Card Vault</title>
+  <meta name="theme-color" content="#0ea5e9"/>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{ --radius:18px }
+    .card{ border-radius: var(--radius); box-shadow: 0 10px 30px rgba(2,6,23,.08); }
+    .btn{ border-radius: 9999px; padding:.65rem 1rem; }
+    .input{ border:1px solid #e5e7eb; border-radius: .8rem; padding:.75rem .9rem; width:100% }
+    .label{ font-size:.85rem; color:#475569 }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="max-w-xl mx-auto px-4 py-6">
+    <header class="mb-5 flex items-center justify-between">
+      <h1 class="text-2xl font-semibold">Card Vault</h1>
+      <div class="flex gap-2">
+        <button id="installBtn" class="btn bg-slate-900 text-white hidden">Install</button>
+        <a class="btn bg-sky-500 text-white" href="https://github.com/" target="_blank" rel="noopener">Docs</a>
+      </div>
+    </header>
+
+    <section id="lockScreen" class="card bg-white p-4">
+      <h2 class="text-lg font-medium mb-1">Unlock</h2>
+      <p class="text-sm text-slate-600 mb-3">Enter your vault passphrase. This never leaves your device.</p>
+      <div class="flex gap-2">
+        <input id="passphrase" type="password" class="input" placeholder="Passphrase (create or enter)"/>
+        <button id="unlock" class="btn bg-slate-900 text-white">Unlock</button>
+      </div>
+      <div class="flex items-center gap-2 mt-3">
+        <label class="label">Auto‑lock</label>
+        <select id="autolock" class="input max-w-[10rem]">
+          <option value="60">1 min</option>
+          <option value="300" selected>5 min</option>
+          <option value="900">15 min</option>
+          <option value="0">Never</option>
+        </select>
+      </div>
+      <p id="lockMsg" class="text-sm text-rose-600 mt-2 hidden"></p>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-medium">Your Cards</h2>
+        <div class="flex gap-2">
+          <input id="search" class="input" placeholder="Search"/>
+          <button id="addCard" class="btn bg-sky-500 text-white">Add</button>
+          <div class="relative">
+            <button id="menuBtn" class="btn bg-white border border-slate-200">⋯</button>
+            <div id="menu" class="hidden absolute right-0 mt-2 w-56 card bg-white p-2">
+              <button id="exportBtn" class="w-full text-left px-3 py-2 hover:bg-slate-50 rounded">Backup to file (.ccvault)</button>
+              <label class="w-full block px-3 py-2 hover:bg-slate-50 rounded cursor-pointer">
+                Restore from file<input id="importFile" type="file" accept=".ccvault" class="hidden">
+              </label>
+              <button id="lockNow" class="w-full text-left px-3 py-2 hover:bg-slate-50 rounded">Lock now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="list" class="grid gap-3"></div>
+
+      <dialog id="editor" class="p-0 rounded-2xl w-[min(560px,90vw)]">
+        <form method="dialog" class="bg-white card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-lg font-medium" id="editorTitle">New Card</h3>
+            <button id="closeEditor" class="btn border">Close</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><div class="label">Nickname</div><input id="f_nick" class="input" required></div>
+            <div><div class="label">Name on Card</div><input id="f_name" class="input"></div>
+            <div><div class="label">Card Number</div><input id="f_number" class="input mono" inputmode="numeric" autocomplete="off" required></div>
+            <div><div class="label">Expiry (MM/YY)</div><input id="f_exp" class="input mono" placeholder="MM/YY" required></div>
+            <div><div class="label">CVV</div><input id="f_cvv" class="input mono" inputmode="numeric" autocomplete="off" required></div>
+            <div><div class="label">Billing Phone</div><input id="f_bphone" class="input" inputmode="tel"></div>
+            <div><div class="label">Customer Service #</div><input id="f_cs" class="input" inputmode="tel"></div>
+            <div class="sm:col-span-2"><div class="label">Notes</div><textarea id="f_notes" class="input" rows="3"></textarea></div>
+          </div>
+          <div class="flex items-center justify-between mt-4">
+            <button id="delBtn" class="btn bg-rose-50 text-rose-700 border border-rose-200 hidden">Delete</button>
+            <button id="saveBtn" class="btn bg-slate-900 text-white">Save</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
